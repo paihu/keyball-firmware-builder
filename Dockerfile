@@ -1,6 +1,6 @@
 FROM python:3.7
-RUN --mount=type=cache,target=/var/cache/ \
-    --mount=type=cache,target=/var/lib/apt \
+RUN --mount=type=cache,target=/var/cache/,sharing=locked \
+    --mount=type=cache,target=/var/lib/apt,sharing=locked \
     apt update \
     && apt install -yqq git vim less \
     && apt install -yqq avrdude dfu-util dfu-programmer gcc-avr gcc-arm-none-eabi avr-libc
